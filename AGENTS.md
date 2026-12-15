@@ -36,3 +36,5 @@ const { map } = W.map;
 ```
 
 Minified builds and some others have only the `W.map` form, so search both, e.g. `git grep -n -e "@windy/store" -e "W\.store\b"`. Bundles include library code (Svelte runtime etc.), so not every hit is plugin code.
+
+`node grep.mjs [--body-file <file>] <regex> [issue title]` searches the `.js` files of each plugin and prints a prefilled new-issue link (GitHub or GitLab; title defaults to `Replace <regex>`, description is the file's content) plus the matches. The option is named like `gh issue create --body-file`. It warns when the encoded title and body approach 8000 characters, the URL length GitHub accepts. Lines over 200 characters are printed only ±80 characters around each match, at most 10 snippets per plugin. It takes `repository` from the plugin's own `plugin.json` rather than from `plugins.json`, because the catalog mangles some URLs (`www.github.com` becomes `wwwhub.com`). Plugins without a GitHub or GitLab repository get the author's community profile link instead.

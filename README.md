@@ -9,6 +9,14 @@ git grep -n -e "@windy/store" -e "W\.store\b"   # which plugins use a module
 git grep -n "getFavs"                           # a specific function
 ```
 
+To notify the authors, use `grep.mjs`. For each plugin that matches, it prints a link that opens a new issue in the plugin's repository with the title filled in, and the matching code (only the surroundings of the match on long minified lines):
+
+```sh
+node grep.mjs getLatLonInterpolator                           # title: Replace getLatLonInterpolator
+node grep.mjs "W\.store\b" "Stop using W.store"               # regex and custom title
+node grep.mjs --body-file issue.md getLatLonInterpolator       # also prefill the description
+```
+
 ## Layout
 
 - `plugins.json` – the catalog as windy.com gets it.
