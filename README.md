@@ -15,7 +15,10 @@ To notify the authors, use `grep.mjs`. For each plugin that matches, it prints a
 node grep.mjs getLatLonInterpolator                           # title: Replace getLatLonInterpolator
 node grep.mjs "W\.store\b" "Stop using W.store"               # regex and custom title
 node grep.mjs --body-file issue.md getLatLonInterpolator       # also prefill the description
+node grep.mjs --create --body-file issue.md getLatLonInterpolator  # file the issues with gh
 ```
+
+With `--create`, it asks before filing each issue on GitHub with [gh](https://cli.github.com/) (`y` files it, `q` stops). It skips repositories that already have an issue with the same title, so it is safe to run again.
 
 ## Layout
 
